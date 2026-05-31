@@ -1,0 +1,127 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "title": {
+    "text": "Global Earthquake Damage by Year, 2000-2026",
+    "font": "DM Serif Display",
+    "fontSize": 18,
+    "fontWeight": "normal",
+    "color": "#1e1e1e"
+  },
+  "data": {"url": "emdat_2000-2026_all_data.csv"},
+  "transform": [
+    {"filter": "datum['Start Year'] != null"},
+    {"filter": "datum[\"Total Damage ('000 US$)\"] != null"},
+    {"filter": "datum[\"Total Damage ('000 US$)\"] > 0"},
+    {"calculate": "datum[\"Total Damage ('000 US$)\"]", "as": "damage"}
+  ],
+  "vconcat": [
+    {
+      "width": 600,
+      "height": 300,
+      "layer": [
+        {
+          "mark": "point",
+          "params": [{
+            "name": "brush",
+            "select": {"type": "interval", "encodings": ["x"]}
+          }],
+          "transform": [{"filter": {"param": "click"}}],
+          "encoding": {
+            "x": {
+              "field": "Start Year",
+              "type": "quantitative",
+              "title": "Year",
+              "scale": {"domain": [2000, 2025]},
+              "axis": {"labelAngle": -45, "grid": false, "format": "d"}
+            },
+            "y": {
+              "field": "damage",
+              "type": "quantitative",
+              "title": "Total Damage (000 USD)",
+              "scale": {"type": "log"},
+              "axis": {"grid": false}
+            },
+            "color": {
+              "condition": {
+                "param": "brush",
+                "field": "Region",
+                "type": "nominal",
+                "scale": {
+                  "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+                  "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+                },
+                "title": "Region"
+              },
+              "value": "lightgray"
+            },
+            "tooltip": [
+              {"field": "Country",    "title": "Country"},
+              {"field": "Start Year", "title": "Year"},
+              {"field": "Magnitude",  "title": "Magnitude", "format": ".1f"},
+              {"field": "Region",     "title": "Region"},
+              {"field": "damage",     "title": "Damage (000 USD)", "format": ",.0f"}
+            ]
+          }
+        },
+        {
+          "mark": {"type": "line", "color": "black", "strokeWidth": 2, "strokeDash": [4, 2]},
+          "transform": [
+            {"filter": {"param": "click"}},
+            {"filter": "datum.damage > 0"},
+            {"loess": "damage", "on": "Start Year", "bandwidth": 0.275}
+          ],
+          "encoding": {
+            "x": {
+              "field": "Start Year",
+              "type": "quantitative",
+              "scale": {"domain": [2000, 2025]},
+              "axis": {"format": "d", "grid": false, "title": "Year"}
+            },
+            "y": {
+              "field": "damage",
+              "type": "quantitative",
+              "scale": {"type": "log"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 600,
+      "mark": "bar",
+      "params": [{
+        "name": "click",
+        "select": {"type": "point", "encodings": ["color"]}
+      }],
+      "transform": [{"filter": {"param": "brush"}}],
+      "encoding": {
+        "x": {
+          "aggregate": "count",
+          "title": "Number of Earthquakes"
+        },
+        "y": {
+          "field": "Region",
+          "type": "nominal",
+          "title": "Region"
+        },
+        "color": {
+          "condition": {
+            "param": "click",
+            "field": "Region",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+              "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+            }
+          },
+          "value": "lightgray"
+        },
+        "tooltip": [
+          {"field": "Region", "title": "Region"},
+          {"aggregate": "count", "title": "Number of Earthquakes"}
+        ]
+      }
+    }
+  ]
+}

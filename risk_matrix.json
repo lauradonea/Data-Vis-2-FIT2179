@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 550,
+  "height": 450,
+  "background": "transparent",
+  "data": {"url": "emdat_2000-2026_all_data.csv"},
+  "transform": [
+    {"filter": "datum['Total Deaths'] != null && datum['Total Deaths'] > 0"},
+    {"filter": "datum['Magnitude'] != null"},
+    {
+      "aggregate": [
+        {"op": "mean",  "field": "Magnitude",    "as": "avg_magnitude"},
+        {"op": "mean",  "field": "Total Deaths", "as": "avg_deaths"},
+        {"op": "sum",   "field": "Total Deaths", "as": "total_deaths"},
+        {"op": "count", "field": "Country",      "as": "num_events"}
+      ],
+      "groupby": ["Country", "Region"]
+    },
+    {"filter": "datum.num_events >= 2"}
+  ],
+  "layer": [
+    {
+      "mark": {"type": "rule", "color": "#999999", "strokeDash": [4, 2], "strokeWidth": 1},
+      "encoding": {
+        "y": {"datum": 50, "type": "quantitative"}
+      }
+    },
+    {
+      "mark": {"type": "text", "opacity": 0.25, "fontSize": 13, "fontStyle": "italic"},
+      "encoding": {
+        "x": {"datum": 7.5},
+        "y": {"datum": 30000},
+        "text": {"value": "High deaths + magnitude"}
+      }
+    },
+    {
+      "mark": {"type": "text", "opacity": 0.25, "fontSize": 13, "fontStyle": "italic"},
+      "encoding": {
+        "x": {"datum": 7.5},
+        "y": {"datum": 2.5},
+        "text": {"value": "High magnitude, low deaths"}
+      }
+    },
+    {
+      "mark": {"type": "circle", "opacity": 0.85},
+      "encoding": {
+        "x": {
+          "field": "avg_magnitude",
+          "type": "quantitative",
+          "title": "Average Magnitude",
+          "scale": {"domain": [5, 9]},
+          "axis": {"grid": false}
+        },
+        "y": {
+          "field": "avg_deaths",
+          "type": "quantitative",
+          "title": "Average Deaths per Event",
+          "scale": {"type": "log"},
+          "axis": {"grid": false}
+        },
+        "size": {
+          "field": "num_events",
+          "type": "quantitative",
+          "scale": {"range": [30, 600]},
+          "legend": {"title": "Number of events"}
+        },
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+            "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+          },
+          "legend": {"title": "Region"}
+        },
+        "tooltip": [
+          {"field": "Country",       "title": "Country"},
+          {"field": "Region",        "title": "Region"},
+          {"field": "avg_magnitude", "title": "Avg Magnitude",    "format": ".2f"},
+          {"field": "avg_deaths",    "title": "Avg Deaths/Event", "format": ",.0f"},
+          {"field": "total_deaths",  "title": "Total Deaths",     "format": ",.0f"},
+          {"field": "num_events",    "title": "Number of events"}
+        ]
+      }
+    },
+    {
+      "transform": [{"filter": "datum.total_deaths > 50000 || datum.Country == 'Australia'"}],
+      "mark": {"type": "text", "dy": -12, "fontSize": 10, "fontWeight": "bold"},
+      "encoding": {
+        "x":    {"field": "avg_magnitude", "type": "quantitative"},
+        "y":    {"field": "avg_deaths",    "type": "quantitative", "scale": {"type": "log"}},
+        "text": {"field": "Country",       "type": "nominal"},
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+            "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+          },
+          "legend": null
+        }
+      }
+    }
+  ]
+}

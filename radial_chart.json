@@ -1,0 +1,103 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "hconcat": [
+    {
+      "title": "Click a month to see hourly distribution",
+      "width": 400,
+      "height": 400,
+      "background": "transparent",
+      "data": {"url": "aus_map.csv"},
+      "transform": [
+        {"calculate": "month(toDate(datum.origin_time))", "as": "month"},
+        {"calculate": "hours(toDate(datum.origin_time))", "as": "hour"},
+        {
+          "calculate": "datum.month == 0 ? 'January' : datum.month == 1 ? 'February' : datum.month == 2 ? 'March' : datum.month == 3 ? 'April' : datum.month == 4 ? 'May' : datum.month == 5 ? 'June' : datum.month == 6 ? 'July' : datum.month == 7 ? 'August' : datum.month == 8 ? 'September' : datum.month == 9 ? 'October' : datum.month == 10 ? 'November' : 'December'",
+          "as": "month_name"
+        },
+        {
+          "calculate": "datum.month",
+          "as": "month_order"
+        }
+      ],
+      "layer": [
+        {
+          "params": [{"name": "sel_radial_month", "select": {"type": "point", "fields": ["month_name"]}}],
+          "mark": {"type": "arc", "innerRadius": 50, "stroke": "#fff", "strokeWidth": 1.5},
+          "encoding": {
+            "theta": {"aggregate": "count", "type": "quantitative", "stack": true},
+            "order": {"field": "month_order", "type": "quantitative", "aggregate": "min"},
+            "radius": {
+              "aggregate": "count",
+              "type": "quantitative",
+              "scale": {"type": "sqrt", "zero": true, "rangeMin": 50, "rangeMax": 180}
+            },
+            "color": {
+              "field": "month_name",
+              "type": "nominal",
+              "scale": {"scheme": "category20"},
+              "sort": ["January","February","March","April","May","June","July","August","September","October","November","December"],
+              "legend": null
+            },
+            "opacity": {
+              "condition": {"param": "sel_radial_month", "value": 1},
+              "value": 0.3
+            },
+            "tooltip": [
+              {"field": "month_name", "title": "Month"},
+              {"aggregate": "count",  "title": "Earthquakes"}
+            ]
+          }
+        },
+        {
+          "mark": {"type": "text", "radiusOffset": 15, "fontSize": 11, "fontWeight": "bold"},
+          "encoding": {
+            "theta": {"aggregate": "count", "type": "quantitative", "stack": true},
+            "order": {"field": "month_order", "type": "quantitative", "aggregate": "min"},
+            "radius": {
+              "aggregate": "count",
+              "type": "quantitative",
+              "scale": {"type": "sqrt", "zero": true, "rangeMin": 50, "rangeMax": 180}
+            },
+            "text": {"field": "month_name", "type": "nominal"}
+          }
+        }
+      ]
+    },
+    {
+      "width": 300,
+      "height": 400,
+      "background": "transparent",
+      "title": "Earthquakes by hour of day (UTC) for selected month",
+      "data": {"url": "aus_map.csv"},
+      "transform": [
+        {"calculate": "month(toDate(datum.origin_time))", "as": "month"},
+        {"calculate": "hours(toDate(datum.origin_time))", "as": "hour"},
+        {
+          "calculate": "datum.month == 0 ? 'January' : datum.month == 1 ? 'February' : datum.month == 2 ? 'March' : datum.month == 3 ? 'April' : datum.month == 4 ? 'May' : datum.month == 5 ? 'June' : datum.month == 6 ? 'July' : datum.month == 7 ? 'August' : datum.month == 8 ? 'September' : datum.month == 9 ? 'October' : datum.month == 10 ? 'November' : 'December'",
+          "as": "month_name"
+        },
+        {"filter": {"param": "sel_radial_month"}}
+      ],
+      "mark": {"type": "bar", "color": "#3a9bd5"},
+      "encoding": {
+        "x": {
+          "field": "hour",
+          "type": "ordinal",
+          "title": "Hour of Day (UTC)",
+          "axis": {"labelAngle": -45}
+        },
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Number of Earthquakes"
+        },
+        "tooltip": [
+          {"field": "month_name", "title": "Month"},
+          {"field": "hour",       "title": "Hour (UTC)"},
+          {"aggregate": "count",  "title": "Earthquakes"}
+        ]
+      }
+    }
+  ]
+}

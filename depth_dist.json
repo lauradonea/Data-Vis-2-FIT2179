@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "width": 340,
+  "height": 150,
+  "data": {"url": "aus_map.csv"},
+  "transform": [
+    {"filter": "datum.preferred_magnitude >= 2.5"},
+    {"filter": "datum.depth != null && datum.depth !== ''"},
+    {
+      "calculate": "datum.depth < 10 ? '1. 0–10 km' : datum.depth < 30 ? '2. 10–30 km' : datum.depth < 70 ? '3. 30–70 km' : '4. 70–160 km'",
+      "as": "depth_band"
+    }
+  ],
+  "mark": {"type": "bar", "cornerRadiusEnd": 3},
+  "encoding": {
+    "y": {
+      "field": "depth_band",
+      "type": "ordinal",
+      "title": null,
+      "sort": "ascending",
+      "axis": {
+        "labelFontSize": 10,
+        "labelColor": "#555",
+        "labelExpr": "slice(datum.label, 3)"
+      }
+    },
+    "x": {
+      "aggregate": "count",
+      "type": "quantitative",
+      "title": "Number of earthquakes",
+      "axis": {"labelFontSize": 9, "titleFontSize": 9, "grid": false, "titleColor": "#555"}
+    },
+    "color": {
+      "field": "depth_band",
+      "type": "ordinal",
+      "sort": "ascending",
+      "scale": {
+        "domain": ["1. 0–10 km", "2. 10–30 km", "3. 30–70 km", "4. 70–160 km"],
+        "range": ["#e8612a", "#c8843a", "#a8a86a", "#6a9a6a"]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {"field": "depth_band", "title": "Depth range", "type": "ordinal"},
+      {"aggregate": "count", "title": "Earthquakes", "format": ",.0f"}
+    ]
+  }
+}

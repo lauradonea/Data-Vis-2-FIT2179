@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "width": "container",
+  "height": 300,
+  "data": {"url": "emdat_2000-2026_all_data.csv"},
+  "transform": [
+    {"filter": "datum['Total Deaths'] != null && datum['Total Deaths'] > 0"}
+  ],
+  "layer": [
+    {
+      "mark": {"type": "arc", "innerRadius": 70, "padAngle": 0.02},
+      "encoding": {
+        "theta": {
+          "aggregate": "sum",
+          "field": "Total Deaths",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+            "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+          },
+          "legend": {
+            "title": "Region",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "titleFontSize": 10,
+            "labelFontSize": 10
+          }
+        },
+        "tooltip": [
+          {"field": "Region", "title": "Region"},
+          {"aggregate": "sum", "field": "Total Deaths", "title": "Total Deaths", "format": ",.0f"}
+        ]
+      }
+    }
+  ]
+}

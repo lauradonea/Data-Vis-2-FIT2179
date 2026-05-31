@@ -1,0 +1,131 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "spacing": 0,
+  "background": "transparent",
+  "bounds": "flush",
+  "config": {
+    "axis": {"grid": false}},
+  "hconcat": [
+    {
+      "width": 500,
+      "height": 500,
+      "layer": [
+        {
+          "data": {"values": [
+            {"y0": 0,   "y1": 10},
+            {"y0": 10,  "y1": 30},
+            {"y0": 30,  "y1": 70},
+            {"y0": 70,  "y1": 160}
+          ]},
+          "mark": {"type": "rect", "opacity": 1},
+          "encoding": {
+            "y":  {"field": "y0", "type": "quantitative", "scale": {"domain": [0, 160], "reverse": true}, "title": "Depth (km)"},
+            "y2": {"field": "y1", "type": "quantitative"},
+            "x":  {"value": 0},
+            "x2": {"value": 500},
+            "color": {"field": "y0", "type": "ordinal",
+              "scale": {
+                "domain": [0, 10, 30, 70],
+                "range": ["#e8e0d0", "#c8b89a", "#8fbc8f", "#5a8a5a"]
+              }, "legend": null}
+          }
+        },
+        {
+          "data": {"values": [
+            {"y": 5,   "label": "Upper Crust  0-10 km"},
+            {"y": 20,  "label": "Lower Crust  10-30 km"},
+            {"y": 50,  "label": "Upper Mantle  30-70 km"},
+            {"y": 110, "label": "Mantle  70-160 km"}
+          ]},
+          "mark": {"type": "text", "align": "right", "dx": -8, "fontSize": 11, "opacity": 1},
+          "encoding": {
+            "y":    {"field": "y", "type": "quantitative", "scale": {"domain": [0, 160], "reverse": true}},
+            "x":    {"value": 490},
+            "text": {"field": "label"}
+          }
+        },
+        {
+          "data": {"url": "aus_map.csv"},
+          "transform": [
+            {"filter": "datum.preferred_magnitude >= 2.5"},
+            {"filter": "datum.depth <= 160"},
+            {"filter": "datum.preferred_magnitude <= 7"},
+            {"calculate": "year(toDate(datum.origin_time))", "as": "year"}
+          ],
+          "mark": {"type": "circle", "color": "#b52135", "opacity": 0.5},
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Year",
+              "axis": {"orient": "top", "labelAngle": -45}
+            },
+            "y": {
+              "field": "depth",
+              "type": "quantitative",
+              "scale": {"domain": [0, 160], "reverse": true},
+              "title": "Depth (km)"
+            },
+            "size": {
+              "field": "preferred_magnitude",
+              "type": "quantitative",
+              "scale": {"range": [10, 300], "domain": [2.5, 7]},
+              "legend": {"title": "Magnitude", "orient": "bottom-left"}
+            },
+            "tooltip": [
+              {"field": "nearby_place1",       "title": "Location"},
+              {"field": "preferred_magnitude", "title": "Magnitude", "format": ".1f"},
+              {"field": "depth",               "title": "Depth (km)", "format": ".1f"},
+              {"field": "year",                "title": "Year"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 120,
+      "height": 500,
+      "data": {"url": "aus_map.csv"},
+      "transform": [
+        {"filter": "datum.preferred_magnitude >= 2.5"},
+        {"filter": "datum.depth <= 160"},
+        {
+          "calculate": "datum.depth < 10 ? 'Upper Crust 0–10 km' : datum.depth < 30 ? 'Lower Crust 10–30 km' : datum.depth < 70 ? 'Upper Mantle 30–70 km' : 'Mantle 70–160 km'",
+          "as": "layer_label"
+        }
+      ],
+      "mark": {"type": "bar", "opacity": 1},
+      "encoding": {
+        "y": {
+          "bin": {"step": 10},
+          "field": "depth",
+          "type": "quantitative",
+          "scale": {"domain": [0, 160], "reverse": true},
+          "title": null,
+          "axis": {"labels": false, "ticks": false, "domain": false}
+        },
+        "x": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Count (log scale)",
+          "axis": {"orient": "top", "tickCount": 2},
+          "scale": {"type": "log"}
+        },
+        "tooltip": [
+          {"field": "layer_label", "title": "Layer"},
+          {"aggregate": "count", "field": "depth", "title": "Number of earthquakes"}
+        ],
+        "color": {
+          "field": "depth",
+          "type": "quantitative",
+          "bin": {"step": 10},
+          "scale": {
+            "domain": [0, 10, 30, 70],
+            "range": ["#e8e0d0", "#c8b89a", "#8fbc8f", "#5a8a5a"]
+          },
+          "legend": null
+        }
+      }
+    }
+  ]
+}

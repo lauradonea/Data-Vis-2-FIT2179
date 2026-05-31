@@ -1,0 +1,95 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Magnitude vs. Death Outcome",
+    "font": "DM Serif Display",
+    "fontSize": 16,
+    "fontWeight": "normal",
+    "color": "#1e1e1e",
+    "anchor": "start"
+  },
+  "width": 600,
+  "height": 400,
+  "background": "transparent",
+  "data": {"url": "flow_data.json"},
+  "layer": [
+    {
+      "mark": {"type": "rule", "strokeCap": "round"},
+      "encoding": {
+        "x":  {"value": 200},
+        "x2": {"value": 420},
+        "y":  {"field": "mag_px",   "type": "quantitative", "scale": {"domain": [0, 400]}, "axis": null},
+        "y2": {"field": "death_px", "type": "quantitative"},
+        "strokeWidth": {
+          "field": "count",
+          "type": "quantitative",
+          "scale": {"range": [1, 25]},
+          "legend": {
+            "title": "No. of events",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 10,
+            "symbolSize": 400
+          }
+        },
+        "color": {
+          "field": "mag_band",
+          "type": "nominal",
+          "scale": {
+            "domain": ["M4–5.5", "M5.5–6.5", "M6.5–7.5", "M7.5+"],
+            "range": ["#27ae60", "#2980b9", "#d35400", "#c0392b"]
+          },
+          "legend": {"title": "Magnitude band", "orient": "top-left"}
+        },
+        "tooltip": [
+          {"field": "mag_band",     "title": "Magnitude band"},
+          {"field": "death_band",   "title": "Death outcome"},
+          {"field": "count",        "title": "Number of events"},
+          {"field": "total_deaths", "title": "Total deaths", "format": ",.0f"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [
+        {"x": 185, "y": 80,  "label": "M7.5+"},
+        {"x": 185, "y": 160, "label": "M6.5–7.5"},
+        {"x": 185, "y": 240, "label": "M5.5–6.5"},
+        {"x": 185, "y": 320, "label": "M4–5.5"}
+      ]},
+      "mark": {"type": "text", "align": "right", "fontSize": 12, "fontWeight": "bold"},
+      "encoding": {
+        "x":    {"field": "x",     "type": "quantitative", "axis": null, "scale": {"domain": [0, 600]}},
+        "y":    {"field": "y",     "type": "quantitative", "scale": {"domain": [0, 400]}, "axis": null},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {"values": [
+        {"x": 435, "y": 60,  "label": "10,000+ deaths"},
+        {"x": 435, "y": 120, "label": "1,000–10,000 deaths"},
+        {"x": 435, "y": 180, "label": "100–1,000 deaths"},
+        {"x": 435, "y": 240, "label": "10–100 deaths"},
+        {"x": 435, "y": 320, "label": "<10 deaths"}
+      ]},
+      "mark": {"type": "text", "align": "left", "fontSize": 12, "fontWeight": "bold"},
+      "encoding": {
+        "x":    {"field": "x",     "type": "quantitative", "axis": null, "scale": {"domain": [0, 600]}},
+        "y":    {"field": "y",     "type": "quantitative", "scale": {"domain": [0, 400]}, "axis": null},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    },
+    {
+      "data": {"values": [
+        {"x": 200, "y": 20, "label": "Magnitude"},
+        {"x": 420, "y": 20, "label": "Death outcome"}
+      ]},
+      "mark": {"type": "text", "align": "center", "fontSize": 13, "fontWeight": "bold"},
+      "encoding": {
+        "x":    {"field": "x",     "type": "quantitative", "axis": null, "scale": {"domain": [0, 600]}},
+        "y":    {"field": "y",     "type": "quantitative", "scale": {"domain": [0, 400]}, "axis": null},
+        "text": {"field": "label", "type": "nominal"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "width": "container",
+  "height": 340,
+  "data": {"url": "emdat_2000-2026_all_data.csv"},
+  "transform": [
+    {"filter": "datum['Total Deaths'] != null && datum['Total Deaths'] > 0"},
+    {"filter": "datum['Start Year'] != null"}
+  ],
+  "mark": {
+    "type": "circle",
+    "opacity": 0.8,
+    "stroke": "black",
+    "strokeWidth": 0.5
+  },
+  "encoding": {
+    "x": {
+      "field": "Start Year",
+      "type": "ordinal",
+      "title": "Year",
+      "axis": {
+        "grid": false,
+        "labelAngle": -90,
+        "labelFontSize": 9,
+        "labelExpr": "datum.value % 2 === 0 ? datum.value : ''"
+      }
+    },
+    "y": {
+      "field": "Region",
+      "type": "nominal",
+      "axis": {"title": "", "labelFontSize": 11},
+      "sort": ["Asia", "Americas", "Europe", "Africa", "Oceania"]
+    },
+    "size": {
+      "field": "Total Deaths",
+      "type": "quantitative",
+      "title": "Total Deaths",
+      "legend": {
+        "orient": "right",
+        "direction": "vertical",
+        "title": "Total Deaths",
+        "titleFontSize": 10,
+        "labelFontSize": 9,
+        "values": [1000, 50000, 100000, 200000]
+      },
+      "scale": {"rangeMax": 3000}
+    },
+    "color": {
+      "field": "Region",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+        "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {"field": "Country",      "title": "Country"},
+      {"field": "Start Year",   "title": "Year"},
+      {"field": "Magnitude",    "title": "Magnitude", "format": ".1f"},
+      {"field": "Total Deaths", "title": "Deaths", "format": ",.0f"},
+      {"field": "Region",       "title": "Region"}
+    ]
+  }
+}

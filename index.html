@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Australia vs The Global Earthquake Toll</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Spline+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       HERO HEADER
+  ════════════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">AUSTRALIA<br><em>VS THE</em><br>GLOBAL EARTHQUAKE TOLL</h1>
+      <p class="hero-subtitle">Australia sits safely at the heart of the Indo-Australian tectonic plate, far from the deadly fault lines that have claimed many lives elsewhere since <strong>2000</strong></p>
+    </div>
+    <div class="hero-stat-strip">
+      <div class="stat-item">
+        <span class="stat-num">795,000+</span>
+        <span class="stat-label">Lives lost globally since 2000</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Australian earthquake deaths in same period</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">76%</span>
+        <span class="stat-label">of Aus. quakes occur in top 10 km of crust</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 1 — THE GLOBAL PICTURE
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <span class="section-title">THE GLOBAL PICTURE</span>
+    </div>
+
+    <div class="globe-row">
+
+      <!-- Left: title + description on navy -->
+      <div class="globe-row-text" style="display:flex; flex-direction:column; justify-content:center;">
+        <h2>A planet of extremes, and one very quiet corner</h2>
+        <p> Nearly 800,000 deaths caused by earthquakes across the world since 2000. Each circle is one event; its size reflects how many lives were lost. Asia, home to the Pacific Ring of Fire and densely populated river deltas, has the most earthquakes.</p>
+        <div style="margin-top: 24px; background: rgba(232,97,42,0.12); border-left: 3px solid var(--orange); border-radius: 4px; padding: 20px 24px; display:flex; gap:16px; align-items:flex-start;">
+          <div style="font-size:1.5rem; flex-shrink:0; margin-top:2px;">🌏</div>
+          <p style="color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.7; margin:0;">Use the sliders beneath the globe to rotate and explore every region. The <span class="highlight-orange">2004 Indian Ocean quake</span> (off Sumatra) and the <span class="highlight-orange">2010 Haiti earthquake</span> together account for nearly half of all recorded deaths.</p>
+        </div>
+      </div>
+
+      <!-- Right: cream card with globe, legend, callout -->
+      <div class="card globe-card">
+        <div class="globe-vis">
+          <div id="vis2"></div>
+          <div class="globe-legend">
+            <strong>Deaths per event</strong>
+            <svg width="120" height="180">
+              <circle cx="18" cy="18"  r="3"  fill="#9b9b9b" opacity="0.85"/>
+              <text x="34" y="22" font-family="Spline Sans, sans-serif" font-size="11" fill="#444">100</text>
+              <circle cx="18" cy="48"  r="6"  fill="#9b9b9b" opacity="0.85"/>
+              <text x="34" y="52" font-family="Spline Sans, sans-serif" font-size="11" fill="#444">1,000</text>
+              <circle cx="18" cy="84"  r="10" fill="#9b9b9b" opacity="0.85"/>
+              <text x="34" y="88" font-family="Spline Sans, sans-serif" font-size="11" fill="#444">10,000</text>
+              <circle cx="18" cy="126" r="14" fill="#9b9b9b" opacity="0.85"/>
+              <text x="34" y="130" font-family="Spline Sans, sans-serif" font-size="11" fill="#444">100,000</text>
+              <circle cx="18" cy="163" r="17" fill="#9b9b9b" opacity="0.6"/>
+              <text x="34" y="167" font-family="Spline Sans, sans-serif" font-size="11" fill="#444">200,000</text>
+            </svg>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; margin-top:16px; padding-top:16px; border-top:1px solid var(--cream-mid);">
+          <div style="display:flex; flex-direction:row; gap:20px; align-items:center;">
+            <div class="rl-item"><span class="rl-dot" style="background:#e8612a"></span>Asia</div>
+            <div class="rl-item"><span class="rl-dot" style="background:#3a9bd5"></span>Americas</div>
+            <div class="rl-item"><span class="rl-dot" style="background:#f0c040"></span>Europe</div>
+            <div class="rl-item"><span class="rl-dot" style="background:#4caf7d"></span>Africa</div>
+            <div class="rl-item"><span class="rl-dot" style="background:#9b59b6"></span>Oceania</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 2 — AUSTRALIA UP CLOSE
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <span class="section-title">AUSTRALIA UP CLOSE</span>
+    </div>
+
+    <div class="two-col">
+      <div class="two-col-vis">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:58px;">
+            <h3>Australian Earthquake Map, 2000–2026</h3>
+            <p class="card-desc">Use the slider to step through individual years, or check "Show all years" for the full 26-year picture.</p>
+          </div>
+          <div id="vis1"></div>
+        </div>
+      </div>
+      <div class="two-col-text">
+        <div class="insight-card">
+          <div class="insight-label">KEY INSIGHT</div>
+          <h3>Australia is seismically quiet</h3>
+          <p>Australia records thousands of earthquakes every year, but nearly all are minor. The continent's position at the stable centre of the Indo-Australian plate means energy releases slowly and steadily, rather than in catastrophic ruptures.</p>
+          <p>A handful of dots in the offshore waters are real seismic events, submarine quakes that occur just beyond the continental shelf, far from populated areas.</p>
+        </div>
+        <div class="card" style="margin-bottom: 1px;">
+          <div class="card-header" style="margin-bottom:7px;">
+            <h3 style="font-size:1rem;">Depth distribution of Australian earthquakes</h3>
+            <p class="card-desc">76% of events originate in the upper 10 km of crust.</p>
+          </div>
+          <div id="vis_depth_dist"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 3 — WHO DIES AND WHERE
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <span class="section-title">WHO DIES, AND WHERE</span>
+    </div>
+
+    <div class="section-intro">
+      <h2>Asia bears the weight of the earthquake death toll </h2>
+      <p>The global death toll from earthquakes is not evenly distributed. It is dominated by a handful of catastrophic events and Asia above all others.</p>
+    </div>
+
+    <div class="three-col">
+      <div class="card card-with-header">
+        <div class="card-header">
+          <h3>Deaths per year, worldwide</h3>
+          <p class="card-desc">Two years spike above all others. Every other year is relatively quiet, a reminder of how much the total is skewed by singular catastrophes.</p>
+        </div>
+        <div id="vis4" style="display:flex; justify-content:center;"></div>
+        <div class="annotation-bar">
+          <span class="anno-tag orange">2004</span> The M9.1 Indian Ocean earthquake off Sumatra triggered a devastating tsunami, killing over 227,000. &nbsp;·&nbsp; <span class="anno-tag orange">2010</span> The M7.0 Haiti earthquake struck just 25 km from Port-au-Prince, killing an estimated 160,000.
+        </div>
+      </div>
+      <div class="card card-with-header">
+        <div class="card-header">
+          <h3>Deaths by region, proportional shares</h3>
+          <p class="card-desc">Each slice of the donut represents a region's share of total earthquake deaths. Asia's dominance is unmistakable.</p>
+        </div>
+        <div id="vis_waffle"></div>
+        <div class="annotation-bar">
+          <span class="anno-tag purple">Oceania</span> including Australia accounts for &lt;0.1% of deaths, too small to appear as a visible slice &nbsp;·&nbsp; <span class="anno-tag" style="background:rgba(240,192,64,0.15); color:#b8922a;">Europe</span> and <span class="anno-tag" style="background:rgba(76,175,125,0.15); color:#2e7d5a;">Africa</span> together represent under 5% of the total, reflecting lower seismic exposure and population density near fault lines
+        </div>
+      </div>
+      <div class="card card-with-header">
+        <div class="card-header">
+          <h3>Events over time, by region</h3>
+          <p class="card-desc">Each circle is one earthquake. Size reflects the death toll. Oceania (including Australia) sits near the bottom with low earthquake frequency and minimal deaths.</p>
+        </div>
+        <div id="vis_bubble"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 6 — ECONOMIC DAMAGE
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <span class="section-title">THE ECONOMIC TOLL</span>
+    </div>
+
+    <div class="globe-row" style="grid-template-columns: 1fr 3fr;">
+
+      <!-- Left: title + description on navy -->
+      <div class="globe-row-text">
+        <div class="insight-card" style="background: var(--navy); border-color: rgba(255,255,255,0.1); height: 100%; display:flex; flex-direction:column; justify-content:center;">
+          <div class="insight-label">ECONOMIC DAMAGE</div>
+          <h3 style="color: var(--white); font-size: 1.6rem;">Overall total economic damage hits the billions</h3>
+          <p style="color: rgba(255,255,255,0.65); font-size: 1.05rem;">Drag over the scatter plot to select a range of years. The bar chart below updates to show which regions had the most events in that window. Click a region bar to highlight only those countries above. Notable peaks: <strong style="color: var(--white);">2008</strong> (Sichuan, China), <strong style="color: var(--white);">2010</strong> (Haiti), <strong style="color: var(--white);">2011</strong> (Tohoku, Japan).</p>
+        </div>
+      </div>
+
+      <!-- Right: cream card with only the graph -->
+      <div class="card" style="padding: 24px;">
+        <div id="vis_interactive" style="display:flex; justify-content:center;"></div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 7 — MAGNITUDE TO DEATHS FLOW
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <span class="section-title">FROM SHAKING TO DEATH TOLL</span>
+    </div>
+
+    <div class="two-col" style="grid-template-columns: 1fr 3fr;">
+      <div class="two-col-text">
+        <div class="insight-card" style="background: var(--navy); border-color: rgba(255,255,255,0.1); height: 100%; display:flex; flex-direction:column; justify-content:center;">
+          <div class="insight-label">FLOW DIAGRAM</div>
+          <h3 style="color: var(--white); font-size: 1.6rem;">Bigger doesn't always mean deadlier, even average magnitude events can be deadly</h3>
+          <p style="color: rgba(255,255,255,0.65); font-size: 1.05rem;">Most earthquakes, regardless of magnitude, cause fewer than 100 deaths. The critical factor isn't the shake. It's where the shake happens. A M7.5+ event under an empty ocean kills no one. The same magnitude beneath a dense city can kill hundreds of thousands.</p>
+          <p style="color: rgba(255,255,255,0.65); font-size: 1.05rem;">Each line connects a magnitude band (left) to a death outcome (right). <strong style="color: var(--white);">Thickness = number of events.</strong></p>
+        </div>
+      </div>
+      <div class="two-col-vis">
+        <div class="card">
+          <div id="vis_flow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SECTION 8 — TIMING IN AUSTRALIA
+    ════════════════════════════════════════════════════ -->
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <span class="section-title">WHEN AUSTRALIA SHAKES</span>
+    </div>
+
+    <div class="two-col" style="grid-template-columns: 3fr 1fr;">
+      <div class="two-col-vis">
+        <div class="card" style="padding:24px;">
+          <div id="vis_radial" style="display:flex; justify-content:center;"></div>
+        </div>
+      </div>
+      <div class="two-col-text">
+        <div class="insight-card" style="background: var(--navy); border-color: rgba(255,255,255,0.1); height: 100%; display:flex; flex-direction:column; justify-content:center;">
+          <div class="insight-label">WHEN AUSTRALIA SHAKES</div>
+          <h3 style="color: var(--white); font-size: 1.6rem;">When do Earthquakes strike in Australia?</h3>
+          <p style="color: rgba(255,255,255,0.65); font-size: 1.05rem;">Unlike weather, earthquakes follow no calendar. The radial chart confirms near-uniform distribution across all 12 months, however there is a slight peak in the afternoon.</p>
+          <p style="color: rgba(255,255,255,0.65); font-size: 1.05rem;"><strong style="color: var(--white);">Click any month slice</strong> to drill into its hourly breakdown. No hour of the day is safe or unsafe.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════════ -->
+    <div class="footer">
+      <div class="footer-col">
+        <strong>Data Sources</strong>
+        <p>Geoscience Australia, Australian Earthquake Catalogue (earthquakes.ga.gov.au)<br>
+           EM-DAT, The International Disaster Database, CRED (emdat.be), 2000-2026</p>
+      </div>
+      <div class="footer-col footer-right">
+        <strong>FIT2179 Data Visualisation · Monash University</strong>
+        <p>Laura D · Semester 1, 2026<br>
+        AI Use Declaration <br>
+(i) Generating ideas, structure suggestions, understanding core concepts, or other substantial foundational and preparatory activity
+I used Claude (https://claude.ai) to generate ideas and structural suggestions for the assessment.
+(ii) Generating text, rewriting, rephrasing, and/or paraphrasing a portion of this assessment
+I used Claude (https://claude.ai) to assist with drafting and refining text within this assessment.
+(iii) Generating some other aspect of the submitted assessment
+I used Claude (https://claude.ai) to assist with writing and iterating on the code used to produce the visualisations submitted as part of this assessment.</p>
+      </div>
+    </div>
+
+  </div><!-- end .page -->
+
+  <script>
+    const opt = { actions: false, renderer: "canvas" };
+    vegaEmbed('#vis_depth_dist',  'depth_dist.json',            opt);
+    vegaEmbed('#vis1',           'aus_map1.json',              opt);
+    vegaEmbed('#vis2',           'global_map.json',            { actions: false, renderer: "svg" });
+    vegaEmbed('#vis4',           'deaths_by_year.json',        opt);
+    vegaEmbed('#vis_waffle',     'waffle.json',                opt);
+    vegaEmbed('#vis_interactive','interactive_magnitude.json', opt);
+    vegaEmbed('#vis_bubble',     'bubble_timeline.json',       opt);
+    vegaEmbed('#vis_flow',       'flow_diagram.json',          opt);
+    vegaEmbed('#vis_radial',     'radial_chart.json',          { actions: false, renderer: "svg" });
+  </script>
+</body>
+</html>

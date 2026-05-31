@@ -1,0 +1,72 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "width": 600,
+  "height": 400,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "params": [
+  {
+    "name": "year_filter",
+    "value": 2000,
+    "bind": {
+      "input": "range",
+      "min": 2000,
+      "max": 2026,
+      "step": 1,
+      "name": "Year: "
+    }
+  },
+  {
+    "name": "show_all",
+    "value": true,
+    "bind": {
+      "input": "checkbox",
+      "name": "Show all years "
+    }
+  }
+],
+  "layer": [
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e8e8e8", "stroke": "#999999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {"url": "aus_map.csv"},
+      "transform": [
+  {"filter": "datum.preferred_magnitude >= 2.5"},
+  {"calculate": "year(toDate(datum.origin_time))", "as": "eq_year"},
+  {"filter": "show_all || datum.eq_year == year_filter"}
+],
+      "mark": {"type": "circle", "opacity": 0.5},
+      "encoding": {
+        "longitude": {"field": "longitude", "type": "quantitative"},
+        "latitude": {"field": "latitude", "type": "quantitative"},
+        "size": {
+          "field": "preferred_magnitude",
+          "type": "quantitative",
+          "bin": {"step": 2},
+          "scale": {"range": [2, 400], "domain": [2, 8]},
+          "legend": {"title": "Magnitude", "orient": "bottom-right"}
+        },
+        "color": {
+  "field": "preferred_magnitude",
+  "type": "quantitative",
+  "scale": {
+    "domain": [2, 4, 6, 8],
+    "range": ["#c6dbef", "#6baed6", "#08306b", "#041a3a"]
+  },
+  "legend": {"title": "Magnitude", "orient": "bottom-left"}
+},
+        "tooltip": [
+          {"field": "description", "title": "Location"},
+          {"field": "preferred_magnitude", "title": "Magnitude", "format": ".1f"},
+          {"field": "depth", "title": "Depth (km)", "format": ".1f"}
+        ]
+      }
+    }
+  ],
+  "projection": {"type": "mercator", "center": [134, -27], "scale": 570}
+}

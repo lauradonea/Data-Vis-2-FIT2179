@@ -1,0 +1,76 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "width": "400",
+  "height": 400,
+  "projection": {
+    "type": "orthographic",
+    "rotate": {"expr": "[rotate0, rotate1, 0]"}
+  },
+  "params": [
+    {
+      "name": "rotate0",
+      "value": 0,
+      "bind": {"input": "range", "min": -180, "max": 180, "step": 1, "name": "Rotate longitude: "}
+    },
+    {
+      "name": "rotate1",
+      "value": 0,
+      "bind": {"input": "range", "min": -90, "max": 90, "step": 1, "name": "Rotate latitude: "}
+    }
+  ],
+  "layer": [
+    {
+      "data": {"sphere": true},
+      "mark": {"type": "geoshape", "fill": "#d0e8f5"}
+    },
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e8e8e8", "stroke": "#999999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {"url": "emdat_2000-2026_all_data.csv"},
+      "transform": [
+        {"filter": "datum['Total Deaths'] != null"},
+        {"filter": "datum.Latitude != null && datum.Longitude != null"},
+        {"filter": "datum.Latitude != 0 && datum.Longitude != 0"},
+        {"filter": "!(datum.Country == 'Pakistan' && datum['Start Year'] == 2022)"},
+        {"filter": "!(datum.Country == 'Peru' && datum['Start Year'] == 2018)"},
+        {"filter": "!(datum.Country == 'Bhutan' && datum['Start Year'] == 2009)"},
+        {"filter": "!(datum.Country == 'Philippines' && datum['Start Year'] == 2016)"},
+        {"filter": "!(datum.Region == 'Americas' && datum.Longitude > 0)"},
+        {"filter": "(rotate0 * -1) - 90 < datum.Longitude && datum.Longitude < (rotate0 * -1) + 90 && (rotate1 * -1) - 90 < datum.Latitude && datum.Latitude < (rotate1 * -1) + 90"}
+      ],
+      "mark": {"type": "circle", "opacity": 0.7, "stroke": "black", "strokeWidth": 0.3},
+      "encoding": {
+        "longitude": {"field": "Longitude", "type": "quantitative"},
+        "latitude":  {"field": "Latitude",  "type": "quantitative"},
+        "size": {
+  "field": "Total Deaths",
+  "type": "quantitative",
+  "scale": {"range": [8, 800], "type": "sqrt", "domain": [0, 222570]},
+  "legend": null
+},
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+            "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {"field": "Country",      "title": "Country"},
+          {"field": "Start Year",   "title": "Year"},
+          {"field": "Magnitude",    "title": "Magnitude", "format": ".1f"},
+          {"field": "Total Deaths", "title": "Deaths",    "format": ",.0f"},
+          {"field": "Region",       "title": "Region"}
+        ]
+      }
+    }
+  ]
+}
